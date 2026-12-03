@@ -9,4 +9,4 @@ followed by an AI trained to play it.
 - PyTorch (reinforcement learning)
 
 ## Project status
-In progress: setting up the environment.
+In progress:  environment set up.
