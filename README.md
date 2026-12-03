@@ -1,12 +1,12 @@
-# Jeu de plateforme et IA
+# Platformer AI
 
-Projet personnel : un jeu de plateforme à un seul niveau,
-puis une IA entraînée à y jouer.
+Personal project: a single-level platformer game,
+followed by an AI trained to play it.
 
-## Technologies prévues
+## Planned technologies
 - Python
-- Pygame (le jeu)
-- PyTorch (apprentissage par renforcement)
+- Pygame (the game)
+- PyTorch (reinforcement learning)
 
-## État du projet
-En cours : mise en place de l'environnement.
+## Project status
+In progress: setting up the environment.
