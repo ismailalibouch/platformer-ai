@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 class MethodePaiement(ABC):
     @abstractmethod
     def payer(self, montant):
-    pass
+        pass
 
 class CarteCredit(MethodePaiement):
     def payer(self, montant):
@@ -12,3 +12,4 @@ class CarteCredit(MethodePaiement):
 class Paypal (MethodePaiement):
     def payer(self, montant):
         print(f"Paiement {montant} par carte")
+
