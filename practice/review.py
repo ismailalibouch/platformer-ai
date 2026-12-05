@@ -45,3 +45,21 @@ c.etudiants = -1
 
 print(c.etudiants)
 
+
+
+
+
+
+class Student:
+    def __init__(self, nom, note):
+        self.nom = nom
+        self.note = note
+
+    def afficher_note(self):
+        print(f"{self.nom} a obtenu {self.note}")
+
+eleve_1 = Student("Ismail", 20)
+eleve_2 = Student("Mohamed", 18)
+
+eleve_1.afficher_note()
+eleve_2.afficher_note()
