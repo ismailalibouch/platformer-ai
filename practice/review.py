@@ -21,4 +21,27 @@ def somme(L, i):
 
 print(somme(students, 0) / len(students))
 
-        
+
+class Cours:
+    def __init__(self, titre, etudiants, duree):
+        self.titre = titre
+        self.duree = duree
+        self.__etudiants = etudiants
+
+    @property
+    def etudiants(self):
+        return self.__etudiants
+
+    @etudiants.setter
+    def etudiants(self, valeur):
+        if valeur>=0:
+            self.__etudiants = valeur
+        else:
+            return "Erreur : le nombre doit etre positif"
+
+c = Cours(titre = "Anglais", duree = 60, etudiants = 15)
+
+c.etudiants = -1
+
+print(c.etudiants)
+
