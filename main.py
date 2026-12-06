@@ -11,7 +11,7 @@ while running:
             running = False
 
     screen.fill("black")
-    pygame.display.set_caption("Plateformer")
+    pygame.display.set_caption("Platformer")
     
 
 
