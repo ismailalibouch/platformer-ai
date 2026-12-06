@@ -2,6 +2,7 @@ import pygame
 
 pygame.init()
 screen = pygame.display.set_mode((1280, 720))
+pygame.display.set_caption("Platformer")
 clock = pygame.time.Clock()
 running = True
 
@@ -11,23 +12,9 @@ while running:
             running = False
 
     screen.fill("black")
-    pygame.display.set_caption("Platformer")
     
-
-
-
-
-
-
-
-
-
-
-
     pygame.display.flip()
 
     clock.tick(60)
-
-
 
 pygame.quit()
