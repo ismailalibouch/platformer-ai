@@ -6,9 +6,15 @@ screen = pygame.display.set_mode((1280, 720))
 pygame.display.set_caption("Platformer")
 clock = pygame.time.Clock()
 running = True
-
-player = Player(200, 300)
 dt = 0
+g=1500
+
+height_player = 50
+width_player = 70
+
+height_ground = 500
+
+player = Player(200, 300, height_player, width_player)
 speed = 200
 
 while running:
@@ -18,7 +24,10 @@ while running:
 
     screen.fill("black")
     
-    pygame.draw.rect(screen, "red", (player.x, player.y, 50, 50))
+    pygame.draw.rect(screen, "red", (player.x, player.y, width_player, height_player))
+
+
+    player.gravity(dt, g, height_ground)
 
     keys = pygame.key.get_pressed()
     if keys[pygame.K_q]:
@@ -28,9 +37,18 @@ while running:
 
 
     pygame.display.flip()
-
-    clock.tick(120)
-
     dt= clock.tick(120)/1000
 
 pygame.quit()
+
+
+
+
+
+
+
+
+
+git add main.py player.py
+git commit -m "Add gravity to Player"
+git push
