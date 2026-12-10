@@ -16,6 +16,7 @@ height_ground = 500
 
 player = Player(200, 300, height_player, width_player)
 speed = 200
+jump_power = -500
 
 while running:
     for event in pygame.event.get():
@@ -33,7 +34,10 @@ while running:
     if keys[pygame.K_q]:
         player.move(dt, -1, speed)
     if keys[pygame.K_d]:
-            player.move(dt, 1, speed)
+        player.move(dt, 1, speed)
+    if keys[pygame.K_SPACE]:
+        player.jump(dt, jump_power, height_ground) 
+    
 
 
     pygame.display.flip()
@@ -41,14 +45,3 @@ while running:
 
 pygame.quit()
 
-
-
-
-
-
-
-
-
-git add main.py player.py
-git commit -m "Add gravity to Player"
-git push
