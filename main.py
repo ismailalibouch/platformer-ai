@@ -1,6 +1,6 @@
 import pygame
 from player import Player
-from platforms import Platform
+from platforms import *
 
 pygame.init()
 screen = pygame.display.set_mode((1280, 720))
@@ -19,7 +19,12 @@ player = Player(200, 300, height_player, width_player)
 speed = 200
 jump_power = -500
 
-platform_1 = Platform(300, 400, 150, 20)
+platform_1 = Platform(300, 470, 100, 20)
+platform_2 = Platform(500, 380, 150, 20)
+platform_3 = Platform(750, 380, 100, 20)
+platform_4 = Platform(900, 200, 100, 20)
+
+l = [platform_1, platform_2, platform_3, platform_4]
 
 while running:
     for event in pygame.event.get():
@@ -27,9 +32,6 @@ while running:
             running = False
 
     screen.fill("black")
-    
-    pygame.draw.rect(screen, "red", (player.x, player.y, width_player, height_player))
-
 
     player.gravity(dt, g, height_ground)
 
@@ -42,15 +44,19 @@ while running:
         player.jump(jump_power, height_ground) 
 
 
+    
 
 
-
-
-    pygame.draw.rect(screen, "yellow", (platform_1.x, platform_1.y, platform_1.width, platform_1.height))
-
-
+    x = "red"
+    for platform in l:
+        if overlaps(player, platform):
+            x = "green"
+        pygame.draw.rect(screen, "yellow", (platform.x, platform.y, platform.width, platform.height))
+        
+    pygame.draw.rect(screen, x, (player.x, player.y, width_player, height_player))
 
     
+
 
 
 
