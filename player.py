@@ -19,7 +19,7 @@ class Player:
             self.y = height_ground - self.height
             self.v_y = 0
     
-    def jump(self, dt, jump_power, height_ground):
+    def jump(self, jump_power, height_ground):
         if self.y == height_ground - self.height:
             self.v_y = jump_power
 
