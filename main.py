@@ -1,5 +1,6 @@
 import pygame
 from player import Player
+from platforms import Platform
 
 pygame.init()
 screen = pygame.display.set_mode((1280, 720))
@@ -17,6 +18,8 @@ height_ground = 500
 player = Player(200, 300, height_player, width_player)
 speed = 200
 jump_power = -500
+
+platform_1 = Platform(300, 400, 150, 20)
 
 while running:
     for event in pygame.event.get():
@@ -37,7 +40,19 @@ while running:
         player.move(dt, 1, speed)
     if keys[pygame.K_SPACE]:
         player.jump(jump_power, height_ground) 
+
+
+
+
+
+
+    pygame.draw.rect(screen, "yellow", (platform_1.x, platform_1.y, platform_1.width, platform_1.height))
+
+
+
     
+
+
 
 
     pygame.display.flip()
