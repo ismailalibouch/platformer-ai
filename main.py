@@ -36,7 +36,7 @@ while running:
     if keys[pygame.K_d]:
         player.move(dt, 1, speed)
     if keys[pygame.K_SPACE]:
-        player.jump(dt, jump_power, height_ground) 
+        player.jump(jump_power, height_ground) 
     
 
 
