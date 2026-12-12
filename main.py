@@ -36,18 +36,14 @@ while running:
     player.gravity(dt, g, height_ground)
 
 
-
-
-    
-
-
     x = "red"
     for platform in l:
-        if overlaps(player, platform):
-            player.gravity(dt, g, platform.y)
-            player.on_ground = True
         pygame.draw.rect(screen, "yellow", (platform.x, platform.y, platform.width, platform.height))
-        
+        if overlaps(player, platform):
+            player.v_y = 0
+            player.on_ground = True
+            player.y = platform.y - player.height
+
     pygame.draw.rect(screen, x, (player.x, player.y, width_player, height_player))
 
     
