@@ -41,7 +41,7 @@ while running:
     if keys[pygame.K_d]:
         player.move(dt, 1, speed)
     if keys[pygame.K_SPACE]:
-        player.jump(jump_power, height_ground) 
+        player.jump(jump_power) 
 
 
     
@@ -50,7 +50,7 @@ while running:
     x = "red"
     for platform in l:
         if overlaps(player, platform):
-            x = "green"
+            player.gravity(dt, g, platform.height)
         pygame.draw.rect(screen, "yellow", (platform.x, platform.y, platform.width, platform.height))
         
     pygame.draw.rect(screen, x, (player.x, player.y, width_player, height_player))
