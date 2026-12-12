@@ -39,7 +39,7 @@ while running:
     x = "red"
     for platform in l:
         pygame.draw.rect(screen, "yellow", (platform.x, platform.y, platform.width, platform.height))
-        if overlaps(player, platform):
+        if overlaps(player, platform) and player.v_y > 0:
             player.v_y = 0
             player.on_ground = True
             player.y = platform.y - player.height
