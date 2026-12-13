@@ -27,6 +27,8 @@ platform_4 = Platform(900, 200, 100, 20)
 
 l = [ground, platform_1, platform_2, platform_3, platform_4]
 
+camera_x = 300
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -36,10 +38,11 @@ while running:
 
     player.gravity(dt, g)
 
+    camera_x = player.x + player.width/2 - 1280/2
 
     x = "red"
     for platform in l:
-        pygame.draw.rect(screen, "yellow", (platform.x, platform.y, platform.width, platform.height))
+        pygame.draw.rect(screen, "yellow", (platform.x - camera_x, platform.y, platform.width, platform.height))
         if overlaps(player, platform) and previous_x_right <= platform.x :
             player.x = platform.x - player.width
         if overlaps(player, platform) and previous_x_left >= platform.x + platform.width :
@@ -54,7 +57,7 @@ while running:
         
             
 
-    pygame.draw.rect(screen, x, (player.x, player.y, width_player, height_player))
+    pygame.draw.rect(screen, x, (player.x - camera_x, player.y, width_player, height_player))
 
     previous_x_right = player.x + player.width
     previous_x_left = player.x 
@@ -67,9 +70,7 @@ while running:
     if keys[pygame.K_SPACE]:
         player.jump(jump_power) 
 
-
     previous_top = player.y
-     
 
     pygame.display.flip()
     dt= clock.tick(120)/1000
