@@ -1,6 +1,7 @@
 import pygame
 from player import Player
 from platforms import *
+from flag import Flag
 
 screen_width = 1280
 screen_height = 720
@@ -15,13 +16,19 @@ g=1500
 
 height_player = 50
 width_player = 70
+player = Player(200, 300, height_player, width_player)
+speed = 200
+jump_power = -500
+
 
 height_ground = 500
 level_width = 4000
 
-player = Player(200, 300, height_player, width_player)
-speed = 200
-jump_power = -500
+width_flag = 50
+height_flag = 100
+x_flag = level_width - 320
+y_flag = height_ground - height_flag
+flag = Flag(x_flag, y_flag, width_flag, height_flag)
 
 platform_data = [
     (300, 470, 100, 20),
@@ -67,6 +74,9 @@ while running:
         player.x = 0
     elif player.x + player.width >= level_width:
         player.x = level_width - player.width
+
+
+    pygame.draw.rect(screen, "green", (x_flag - camera_x, y_flag, width_flag, height_flag))
     
     x = "red"
     for platform in platforms:
