@@ -18,7 +18,7 @@ g=1500
 
 height_player = 50
 width_player = 70
-player = Player(200, 300, width_player, height_player)
+player = Player(200, 300, height_player, width_player)
 speed = 200
 jump_power = -500
 
@@ -63,6 +63,9 @@ while running:
 
     screen.fill("black")
 
+    if game_state == "playing":
+        player.gravity(dt, g)
+
     camera_x = player.x + player.width/2 - screen_width/2
 
     if camera_x <= 0:
@@ -106,7 +109,6 @@ while running:
 
     
     if game_state == "playing":
-        player.gravity(dt, g)
         keys = pygame.key.get_pressed()
         if keys[pygame.K_q]:
             player.move(dt, -1, speed)
