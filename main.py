@@ -47,6 +47,11 @@ while running:
     elif camera_x >= level_width - screen_width:
         camera_x = level_width - screen_width
 
+    if player.x <= 0 :
+        player.x = 0
+    elif player.x + player.width >= level_width:
+        player.x = level_width - player.width
+    
     x = "red"
     for platform in l:
         pygame.draw.rect(screen, "yellow", (platform.x - camera_x, platform.y, platform.width, platform.height))
