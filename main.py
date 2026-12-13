@@ -21,8 +21,8 @@ jump_power = -500
 
 ground = Platform(0,  height_ground, 1280, 50)
 platform_1 = Platform(300, 470, 100, 20)
-platform_2 = Platform(500, 380, 150, 20)
-platform_3 = Platform(750, 380, 100, 20)
+platform_2 = Platform(450, 400, 150, 20)
+platform_3 = Platform(600, 380, 100, 20)
 platform_4 = Platform(900, 200, 100, 20)
 
 l = [ground, platform_1, platform_2, platform_3, platform_4]
@@ -34,7 +34,7 @@ while running:
 
     screen.fill("black")
 
-    player.gravity(dt, g, height_ground)
+    player.gravity(dt, g)
 
 
     x = "red"
