@@ -46,11 +46,15 @@ while running:
         if overlaps(player, platform) and player.v_y < 0 and previous_bottom >= platform.y:
                     player.v_y = 0
                     player.on_ground = False
+        if overlaps(player, platform) and previous_x_right <= platform.x :
+                    player.x = platform.x - player.width
+         
                     
             
 
     pygame.draw.rect(screen, x, (player.x, player.y, width_player, height_player))
 
+    previous_x_right = player.x + player.width
     
     keys = pygame.key.get_pressed()
     if keys[pygame.K_q]:
@@ -62,6 +66,8 @@ while running:
 
 
     previous_bottom = player.y + player.height
+    
+     
 
     pygame.display.flip()
     dt= clock.tick(120)/1000
