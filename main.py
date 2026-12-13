@@ -17,19 +17,35 @@ height_player = 50
 width_player = 70
 
 height_ground = 500
-level_width = 1500
+level_width = 4000
 
 player = Player(200, 300, height_player, width_player)
 speed = 200
 jump_power = -500
 
-ground = Platform(0,  height_ground, level_width, 50)
-platform_1 = Platform(300, 470, 100, 20)
-platform_2 = Platform(450, 400, 150, 20)
-platform_3 = Platform(600, 380, 100, 20)
-platform_4 = Platform(900, 200, 100, 20)
+platform_data = [
+    (300, 470, 100, 20),
+    (450, 400, 150, 20),
+    (600, 380, 100, 20),
+    (900, 200, 100, 20),    
+    (1300, 440, 120, 20),
+    (1480, 380, 120, 20),
+    (1660, 320, 120, 20),
+    (1840, 260, 160, 20),
+    (2080, 260, 120, 20),
+    (2280, 320, 100, 20),
+    (2460, 380, 100, 20),
+    (2640, 440, 100, 20),
+    (2900, 440, 120, 20),
+    (3100, 400, 100, 20),
+    (3280, 360, 100, 20),
+    (3460, 320, 100, 20),
+    (3640, 380, 160, 20),
+    (3860, 440, 100, 20),
+]
 
-l = [ground, platform_1, platform_2, platform_3, platform_4]
+ground = Platform(0, height_ground, level_width, 50)
+platforms = [ground] + [Platform(*d) for d in platform_data]
 
 while running:
     for event in pygame.event.get():
@@ -53,7 +69,7 @@ while running:
         player.x = level_width - player.width
     
     x = "red"
-    for platform in l:
+    for platform in platforms:
         pygame.draw.rect(screen, "yellow", (platform.x - camera_x, platform.y, platform.width, platform.height))
         if overlaps(player, platform) and previous_x_right <= platform.x :
             player.x = platform.x - player.width
