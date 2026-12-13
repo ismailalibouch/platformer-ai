@@ -48,14 +48,16 @@ while running:
                     player.on_ground = False
         if overlaps(player, platform) and previous_x_right <= platform.x :
                     player.x = platform.x - player.width
-         
+        if overlaps(player, platform) and previous_x_left >= platform.x + platform.width :
+                    player.x = platform.x + platform.width
                     
             
 
     pygame.draw.rect(screen, x, (player.x, player.y, width_player, height_player))
 
     previous_x_right = player.x + player.width
-    
+    previous_x_left = player.x 
+
     keys = pygame.key.get_pressed()
     if keys[pygame.K_q]:
         player.move(dt, -1, speed)
