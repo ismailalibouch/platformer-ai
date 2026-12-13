@@ -6,6 +6,8 @@ from flag import Flag
 screen_width = 1280
 screen_height = 720
 
+game_state = "playing"
+
 pygame.init()
 screen = pygame.display.set_mode((screen_width, screen_height))
 pygame.display.set_caption("Platformer")
@@ -16,7 +18,7 @@ g=1500
 
 height_player = 50
 width_player = 70
-player = Player(200, 300, height_player, width_player)
+player = Player(200, 300, width_player, height_player)
 speed = 200
 jump_power = -500
 
@@ -61,8 +63,6 @@ while running:
 
     screen.fill("black")
 
-    player.gravity(dt, g)
-
     camera_x = player.x + player.width/2 - screen_width/2
 
     if camera_x <= 0:
@@ -92,7 +92,11 @@ while running:
         if overlaps(player, platform) and player.v_y < 0 and previous_top >= platform.y + platform.height:
             player.v_y = 0
             player.y = platform.y + platform.height
-        
+
+
+    if overlaps(flag, player) and player.on_ground and game_state == "playing":
+            game_state = "won"
+            print("Won!")
             
 
     pygame.draw.rect(screen, x, (player.x - camera_x, player.y, width_player, height_player))
@@ -100,13 +104,16 @@ while running:
     previous_x_right = player.x + player.width
     previous_x_left = player.x 
 
-    keys = pygame.key.get_pressed()
-    if keys[pygame.K_q]:
-        player.move(dt, -1, speed)
-    if keys[pygame.K_d]:
-        player.move(dt, 1, speed)
-    if keys[pygame.K_SPACE]:
-        player.jump(jump_power) 
+    
+    if game_state == "playing":
+        player.gravity(dt, g)
+        keys = pygame.key.get_pressed()
+        if keys[pygame.K_q]:
+            player.move(dt, -1, speed)
+        if keys[pygame.K_d]:
+            player.move(dt, 1, speed)
+        if keys[pygame.K_SPACE]:
+            player.jump(jump_power) 
 
     previous_top = player.y
 
