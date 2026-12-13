@@ -2,8 +2,11 @@ import pygame
 from player import Player
 from platforms import *
 
+screen_width = 1280
+screen_height = 720
+
 pygame.init()
-screen = pygame.display.set_mode((1280, 720))
+screen = pygame.display.set_mode((screen_width, screen_height))
 pygame.display.set_caption("Platformer")
 clock = pygame.time.Clock()
 running = True
@@ -14,20 +17,19 @@ height_player = 50
 width_player = 70
 
 height_ground = 500
+level_width = 1500
 
 player = Player(200, 300, height_player, width_player)
 speed = 200
 jump_power = -500
 
-ground = Platform(0,  height_ground, 1280, 50)
+ground = Platform(0,  height_ground, level_width, 50)
 platform_1 = Platform(300, 470, 100, 20)
 platform_2 = Platform(450, 400, 150, 20)
 platform_3 = Platform(600, 380, 100, 20)
 platform_4 = Platform(900, 200, 100, 20)
 
 l = [ground, platform_1, platform_2, platform_3, platform_4]
-
-camera_x = 300
 
 while running:
     for event in pygame.event.get():
@@ -38,7 +40,12 @@ while running:
 
     player.gravity(dt, g)
 
-    camera_x = player.x + player.width/2 - 1280/2
+    camera_x = player.x + player.width/2 - screen_width/2
+
+    if camera_x <= 0:
+        camera_x = 0
+    elif camera_x >= level_width - screen_width:
+        camera_x = level_width - screen_width
 
     x = "red"
     for platform in l:
