@@ -39,18 +39,18 @@ while running:
     x = "red"
     for platform in l:
         pygame.draw.rect(screen, "yellow", (platform.x, platform.y, platform.width, platform.height))
-        if overlaps(player, platform) and player.v_y > 0 and previous_bottom <= platform.y:
+        if overlaps(player, platform) and previous_x_right <= platform.x :
+            player.x = platform.x - player.width
+        if overlaps(player, platform) and previous_x_left >= platform.x + platform.width :
+            player.x = platform.x + platform.width                     
+        if overlaps(player, platform) and player.v_y > 0 and previous_top + player.height <= platform.y:
             player.v_y = 0
             player.on_ground = True
             player.y = platform.y - player.height
-        if overlaps(player, platform) and player.v_y < 0 and previous_bottom >= platform.y:
-                    player.v_y = 0
-                    player.on_ground = False
-        if overlaps(player, platform) and previous_x_right <= platform.x :
-                    player.x = platform.x - player.width
-        if overlaps(player, platform) and previous_x_left >= platform.x + platform.width :
-                    player.x = platform.x + platform.width
-                    
+        if overlaps(player, platform) and player.v_y < 0 and previous_top >= platform.y + platform.height:
+            player.v_y = 0
+            player.y = platform.y + platform.height
+        
             
 
     pygame.draw.rect(screen, x, (player.x, player.y, width_player, height_player))
@@ -67,8 +67,7 @@ while running:
         player.jump(jump_power) 
 
 
-    previous_bottom = player.y + player.height
-    
+    previous_top = player.y
      
 
     pygame.display.flip()
