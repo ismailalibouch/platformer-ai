@@ -12,6 +12,7 @@ pygame.init()
 screen = pygame.display.set_mode((screen_width, screen_height))
 pygame.display.set_caption("Platformer")
 clock = pygame.time.Clock()
+font = pygame.font.Font(None, 72)
 running = True
 dt = 0
 g=1500
@@ -98,8 +99,12 @@ while running:
 
 
     if overlaps(flag, player) and player.on_ground and game_state == "playing":
-            game_state = "won"
-            print("Won!")
+        game_state = "won"
+       
+    if game_state == "won":
+        text_surface = font.render("You won! Press R to restart", True, "white")
+        text_rect = text_surface.get_rect(center=(screen_width / 2, screen_height / 2))
+        screen.blit(text_surface, text_rect)
             
 
     pygame.draw.rect(screen, x, (player.x - camera_x, player.y, width_player, height_player))
