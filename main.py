@@ -61,6 +61,9 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_r and game_state != "playing":
+            player = Player(200, 300, height_player, width_player)
+            game_state = "playing"
 
     screen.fill("black")
 
