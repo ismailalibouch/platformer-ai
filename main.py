@@ -69,7 +69,7 @@ while running:
             player = Player(200, 300, height_player, width_player)
             game_state = "playing"
 
-    screen.fill("pink")
+    screen.fill("black")
 
     if game_state == "playing":
         player.gravity(dt, g)
@@ -121,9 +121,16 @@ while running:
             text_rect = text_surface.get_rect(center=(screen_width / 2, screen_height / 2))
             screen.blit(text_surface, text_rect)
             
-    image = pygame.transform.flip(assets.player["idle"], mirror, False)
+    image = assets.player["idle"]
+
+    if player.v_y < 0:
+        image = assets.player["jump"]
+        
+    if player.v_y > 0:
+        image = assets.player["fall"]   
+    
     rect = image.get_rect(midbottom=(player.x + player.width / 2 - camera_x, player.y + player.height))
-    screen.blit(image, (rect.x, rect.y + 7))
+    screen.blit(pygame.transform.flip(image, mirror, False), (rect.x, rect.y + 7))
     pygame.draw.rect(screen, x, (player.x - camera_x, player.y, width_player, height_player), 1)
     
 

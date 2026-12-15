@@ -9,10 +9,10 @@ def load_image(path, scale = 1):
 player = {
     "idle": load_image("assets/player/idle_2.png", 0.30),
     "walk": [
-        load_image("assets/player/walk_1.png", 0.30),
-        load_image("assets/player/walk_2.png", 0.30),
-        load_image("assets/player/walk_3.png", 0.30),
-        load_image("assets/player/walk_4.png", 0.30),
+        load_image("assets/player/walk_v2_1.png", 0.30),
+        load_image("assets/player/walk_v2_2.png", 0.30),
+        load_image("assets/player/walk_v2_3.png", 0.30),
+        load_image("assets/player/walk_v2_4.png", 0.30),
     ],
     "jump": load_image("assets/player/jump.png", 0.30),
     "fall": load_image("assets/player/fall.png", 0.30),
