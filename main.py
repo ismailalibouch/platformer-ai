@@ -19,6 +19,7 @@ g=1500
 
 import assets
 
+mirror = False
 
 height_player = 50
 width_player = 70
@@ -68,7 +69,7 @@ while running:
             player = Player(200, 300, height_player, width_player)
             game_state = "playing"
 
-    screen.fill("black")
+    screen.fill("pink")
 
     if game_state == "playing":
         player.gravity(dt, g)
@@ -120,8 +121,11 @@ while running:
             text_rect = text_surface.get_rect(center=(screen_width / 2, screen_height / 2))
             screen.blit(text_surface, text_rect)
             
-
-    pygame.draw.rect(screen, x, (player.x - camera_x, player.y, width_player, height_player))
+    image = pygame.transform.flip(assets.player["idle"], mirror, False)
+    rect = image.get_rect(midbottom=(player.x + player.width / 2 - camera_x, player.y + player.height))
+    screen.blit(image, (rect.x, rect.y + 7))
+    pygame.draw.rect(screen, x, (player.x - camera_x, player.y, width_player, height_player), 1)
+    
 
     previous_x_right = player.x + player.width
     previous_x_left = player.x 
@@ -131,8 +135,10 @@ while running:
         keys = pygame.key.get_pressed()
         if keys[pygame.K_q]:
             player.move(dt, -1, speed)
+            mirror = True
         if keys[pygame.K_d]:
             player.move(dt, 1, speed)
+            mirror = False
         if keys[pygame.K_SPACE]:
             player.jump(jump_power) 
 

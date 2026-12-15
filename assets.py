@@ -7,16 +7,16 @@ def load_image(path, scale = 1):
     return pygame.transform.smoothscale(image, new_size)
 
 player = {
-    "idle": load_image("assets/player/idle_2.png", 0.114),
+    "idle": load_image("assets/player/idle_2.png", 0.30),
     "walk": [
-        load_image("assets/player/walk_1.png", 0.114),
-        load_image("assets/player/walk_2.png", 0.114),
-        load_image("assets/player/walk_3.png", 0.114),
-        load_image("assets/player/walk_4.png", 0.114),
+        load_image("assets/player/walk_1.png", 0.30),
+        load_image("assets/player/walk_2.png", 0.30),
+        load_image("assets/player/walk_3.png", 0.30),
+        load_image("assets/player/walk_4.png", 0.30),
     ],
-    "jump": load_image("assets/player/jump.png", 0.114),
-    "fall": load_image("assets/player/fall.png", 0.114),
-    "hurt": load_image("assets/player/hurt.png", 0.114),
+    "jump": load_image("assets/player/jump.png", 0.30),
+    "fall": load_image("assets/player/fall.png", 0.30),
+    "hurt": load_image("assets/player/hurt.png", 0.30),
 }
 
 tiles = {
