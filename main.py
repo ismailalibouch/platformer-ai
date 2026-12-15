@@ -21,8 +21,8 @@ import assets
 
 mirror = False
 
-height_player = 50
-width_player = 70
+width_player = 60
+height_player = 117
 player = Player(200, 300, height_player, width_player)
 speed = 200
 jump_power = -500
