@@ -17,6 +17,9 @@ running = True
 dt = 0
 g=1500
 
+import assets
+
+
 height_player = 50
 width_player = 70
 player = Player(200, 300, height_player, width_player)
