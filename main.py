@@ -5,7 +5,6 @@ from flag import Flag
 
 screen_width = 1280
 screen_height = 720
-
 game_state = "playing"
 
 pygame.init()
@@ -91,6 +90,11 @@ while running:
     elif player.x + player.width >= level_width:
         player.x = level_width - player.width
 
+
+    sky_x = round(-camera_x * 0.3)
+    clouds_x = round(-camera_x * 0.1)
+    screen.blit(assets.backgrounds["sky"], (sky_x, 0))
+    screen.blit(assets.backgrounds["clouds"], (clouds_x, 10))
 
     pygame.draw.rect(screen, "green", (x_flag - camera_x, y_flag, width_flag, height_flag))
     
