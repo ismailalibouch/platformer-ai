@@ -20,6 +20,8 @@ g=1500
 import assets
 
 mirror = False
+walk_timer = 0
+walk_index = 0
 
 width_player = 60
 height_player = 117
@@ -71,8 +73,11 @@ while running:
 
     screen.fill("black")
 
+
     if game_state == "playing":
         player.gravity(dt, g)
+
+    walking = False
 
     camera_x = player.x + player.width/2 - screen_width/2
 
@@ -121,33 +126,50 @@ while running:
             text_rect = text_surface.get_rect(center=(screen_width / 2, screen_height / 2))
             screen.blit(text_surface, text_rect)
             
-    image = assets.player["idle"]
-
-    if player.v_y < 0:
-        image = assets.player["jump"]
-        
-    if player.v_y > 0:
-        image = assets.player["fall"]   
     
-    rect = image.get_rect(midbottom=(player.x + player.width / 2 - camera_x, player.y + player.height))
-    screen.blit(pygame.transform.flip(image, mirror, False), (rect.x, rect.y + 7))
-    pygame.draw.rect(screen, x, (player.x - camera_x, player.y, width_player, height_player), 1)
     
 
     previous_x_right = player.x + player.width
     previous_x_left = player.x 
 
+
+    
     
     if game_state == "playing":
         keys = pygame.key.get_pressed()
         if keys[pygame.K_q]:
             player.move(dt, -1, speed)
             mirror = True
+            walking = True
         if keys[pygame.K_d]:
             player.move(dt, 1, speed)
             mirror = False
+            walking = True
         if keys[pygame.K_SPACE]:
             player.jump(jump_power) 
+
+    if walking:
+        walk_timer += dt
+        if walk_timer >= 1/8 : 
+            walk_timer = 0
+            walk_index +=1
+            if walk_index == 4:
+                walk_index = 0
+    else:
+        walk_timer = 0
+        walk_index = 0
+
+    image = assets.player["idle"]
+    if walking and player.on_ground:
+        image = assets.player["walk"][walk_index]
+    if player.v_y < 0:
+        image = assets.player["jump"]
+    if player.v_y > 0:
+        image = assets.player["fall"]   
+    
+    rect = image.get_rect(midbottom=(player.x + player.width / 2 - camera_x, player.y + player.height))
+    screen.blit(pygame.transform.flip(image, mirror, False), (rect.x, rect.y + 7))
+    pygame.draw.rect(screen, x, (player.x - camera_x, player.y, width_player, height_player), 1)           
 
     previous_top = player.y
 
