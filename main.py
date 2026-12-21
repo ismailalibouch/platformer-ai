@@ -100,7 +100,7 @@ while running:
     
     x = "red"
     for platform in platforms:
-        pygame.draw.rect(screen, "yellow", (platform.x - camera_x, platform.y, platform.width, platform.height))
+        assets.draw_platform(screen, platform, camera_x, platform is ground)
         if overlaps(player, platform) and previous_x_right <= platform.x :
             player.x = platform.x - player.width
         if overlaps(player, platform) and previous_x_left >= platform.x + platform.width :
@@ -178,7 +178,8 @@ while running:
     previous_top = player.y
 
     pygame.display.flip()
-    dt= clock.tick(120)/1000
+    dt= clock.tick(60)/1000
+    
 
 pygame.quit()
 

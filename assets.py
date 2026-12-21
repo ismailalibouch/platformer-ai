@@ -39,3 +39,46 @@ backgrounds = {
     "sky": load_image("assets/backgrounds/background_loop.png", 1.263),
     "clouds": load_image("assets/backgrounds/clouds_loop.png", 1.263),
 }
+
+
+GRASS_OFFSET = 8
+OVERLAP = 2
+
+def draw_platform(screen, platform, camera_x, fill_down=False):
+    left = tiles["left"]
+    middle = tiles["middle"]
+    right = tiles["right"]
+    dirt = tiles["dirt"]
+    screen_width, screen_height = screen.get_size()
+
+    x = round(platform.x - camera_x)
+    y = platform.y - GRASS_OFFSET
+
+    if x + platform.width < 0 or x > screen_width:
+        return
+
+    if fill_down:
+        step_x = dirt.get_width() - OVERLAP
+        step_y = dirt.get_height() - OVERLAP
+        first_column = max(0, -x // step_x)
+        dirt_x = x + first_column * step_x
+        while dirt_x < min(x + platform.width, screen_width):
+            for dirt_y in range(platform.y + 10, screen_height, step_y):
+                screen.blit(dirt, (dirt_x, dirt_y))
+            dirt_x += step_x
+
+    screen.blit(left, (x, y + middle.get_height() - left.get_height()))
+
+    middle_x = x + left.get_width() - OVERLAP
+    end_x = x + platform.width - right.get_width() + OVERLAP
+    step = middle.get_width() - OVERLAP
+    while middle_x < end_x:
+        if -middle.get_width() < middle_x < screen_width:
+            piece_width = min(middle.get_width(), end_x - middle_x)
+            screen.blit(middle, (middle_x, y), (0, 0, piece_width, middle.get_height()))
+        middle_x += step
+
+    
+    screen.blit(right, (x + platform.width - right.get_width(), y))
+
+    
