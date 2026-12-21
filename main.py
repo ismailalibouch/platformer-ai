@@ -10,7 +10,6 @@ game_state = "playing"
 pygame.init()
 screen = pygame.display.set_mode((screen_width, screen_height))
 pygame.display.set_caption("Platformer")
-clock = pygame.time.Clock()
 font = pygame.font.Font(None, 72)
 running = True
 dt = 0
@@ -56,6 +55,8 @@ platform_data = [
 ground_data = [(0, 800), (940, 1500), (1660, 2150), (2450, 2950), (3100, 3600), (3750, 4000)]
 ground_parts = [Platform(start, height_ground, end - start, 300) for start, end in ground_data]
 platforms = ground_parts + [Platform(*d) for d in platform_data]
+
+clock = pygame.time.Clock()
 
 while running:
     for event in pygame.event.get():
