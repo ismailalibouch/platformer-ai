@@ -19,6 +19,8 @@ g=1500
 import assets
 
 mirror = False
+flag_timer = 0
+flag_index = 0
 walk_timer = 0
 walk_index = 0
 
@@ -96,7 +98,15 @@ while running:
     screen.blit(assets.backgrounds["sky"], (sky_x, 0))
     screen.blit(assets.backgrounds["clouds"], (clouds_x, 10))
 
-    pygame.draw.rect(screen, "green", (x_flag - camera_x, y_flag, width_flag, height_flag))
+    flag_timer += dt
+    if flag_timer >= 0.10:
+        flag_timer = 0
+        flag_index += 1
+    if flag_index == len(assets.flag_frames):
+       flag_index = 0
+
+    assets.draw_flag(screen, flag, camera_x, flag_index)
+    pygame.draw.rect(screen, "red", (flag.x - camera_x, flag.y, flag.width, flag.height), 1)
     
     x = "red"
     for platform in platforms:

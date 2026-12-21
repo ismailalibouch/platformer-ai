@@ -28,10 +28,15 @@ tiles = {
 }
 
 props = {
-    "flag_static": load_image("assets/props/flag_1.png", 0.19),
     "flag_wave": [
-        load_image("assets/props/flag_2.png", 0.19),
-        load_image("assets/props/flag_3.png", 0.19),
+        load_image("assets/props/flag_anim_1.png", 0.19),
+        load_image("assets/props/flag_anim_2.png", 0.19),
+        load_image("assets/props/flag_anim_3.png", 0.19),
+        load_image("assets/props/flag_anim_4.png", 0.19),
+        load_image("assets/props/flag_anim_5.png", 0.19),
+        load_image("assets/props/flag_anim_6.png", 0.19),
+        load_image("assets/props/flag_anim_7.png", 0.19),
+        load_image("assets/props/flag_anim_8.png", 0.19),
     ],
 }
 
@@ -81,4 +86,11 @@ def draw_platform(screen, platform, camera_x, fill_down=False):
     
     screen.blit(right, (x + platform.width - right.get_width(), y))
 
-    
+
+flag_frames = props["flag_wave"]
+
+
+def draw_flag(screen, flag, camera_x, flag_index):
+    image = flag_frames[flag_index]
+    rect = image.get_rect(midbottom=(flag.x + flag.width / 2 - camera_x, flag.y + flag.height))
+    screen.blit(image, rect)
