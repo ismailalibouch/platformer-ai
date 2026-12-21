@@ -97,3 +97,21 @@ def draw_flag(screen, flag, camera_x, flag_index):
     image = flag_frames[flag_index]
     rect = image.get_rect(midbottom=(flag.x + flag.width / 2 - camera_x, flag.y + flag.height))
     screen.blit(image, rect)
+
+font_title = pygame.font.Font(None, 120)
+font_hint = pygame.font.Font(None, 48)
+overlay = pygame.Surface(pygame.display.get_surface().get_size(), pygame.SRCALPHA)
+overlay.fill((0, 0, 0, 150))
+
+
+def draw_end_screen(screen, title, color):
+    screen_width, screen_height = screen.get_size()
+    screen.blit(overlay, (0, 0))
+
+    title_surface = font_title.render(title, True, color)
+    title_rect = title_surface.get_rect(center=(screen_width / 2, screen_height / 2 - 30))
+    screen.blit(title_surface, title_rect)
+
+    hint_surface = font_hint.render("Press R to restart", True, "white")
+    hint_rect = hint_surface.get_rect(center=(screen_width / 2, screen_height / 2 + 50))
+    screen.blit(hint_surface, hint_rect)

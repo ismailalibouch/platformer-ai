@@ -123,18 +123,6 @@ while running:
     if player.y >= screen_height*3/2:
         game_state = "lost" 
 
-    if game_state == "won":
-        text_surface = font.render("You won! Press R to restart", True, "white")
-        text_rect = text_surface.get_rect(center=(screen_width / 2, screen_height / 2))
-        screen.blit(text_surface, text_rect)
-
-    if game_state == "lost":
-            text_surface = font.render("You lost! Press R to restart", True, "white")
-            text_rect = text_surface.get_rect(center=(screen_width / 2, screen_height / 2))
-            screen.blit(text_surface, text_rect)
-            
-    
-    
 
     previous_x_right = player.x + player.width
     previous_x_left = player.x 
@@ -177,6 +165,11 @@ while running:
     rect = image.get_rect(midbottom=(player.x + player.width / 2 - camera_x, player.y + player.height))
     screen.blit(pygame.transform.flip(image, mirror, False), (rect.x, rect.y + 7))
     pygame.draw.rect(screen, x, (player.x - camera_x, player.y, width_player, height_player), 1)           
+
+    if game_state == "won":
+        assets.draw_end_screen(screen, "You won!", "gold")
+    if game_state == "lost":
+        assets.draw_end_screen(screen, "You lost!", "firebrick")
 
     previous_top = player.y
 
