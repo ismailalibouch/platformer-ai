@@ -28,7 +28,7 @@ width_player = 60
 height_player = 117
 player = Player(200, 300, height_player, width_player)
 speed = 200
-jump_power = -500
+jump_power = -600
 
 
 height_ground = 500
@@ -36,33 +36,26 @@ level_width = 4000
 
 width_flag = 50
 height_flag = 100
-x_flag = level_width - 320
+x_flag = level_width - 120
 y_flag = height_ground - height_flag
 flag = Flag(x_flag, y_flag, width_flag, height_flag)
 
 platform_data = [
-    (300, 470, 100, 20),
-    (450, 400, 150, 20),
-    (600, 380, 100, 20),
-    (900, 200, 100, 20),    
-    (1300, 440, 120, 20),
-    (1480, 380, 120, 20),
-    (1660, 320, 120, 20),
-    (1840, 260, 160, 20),
-    (2080, 260, 120, 20),
-    (2280, 320, 100, 20),
-    (2460, 380, 100, 20),
-    (2640, 440, 100, 20),
-    (2900, 440, 120, 20),
-    (3100, 400, 100, 20),
-    (3280, 360, 100, 20),
-    (3460, 320, 100, 20),
-    (3640, 380, 160, 20),
-    (3860, 440, 100, 20),
+    (1020, 430, 110, 20),
+    (1150, 350, 200, 20),
+    (1780, 430, 110, 20),
+    (1910, 350, 150, 20),
+    (2210, 450, 110, 20),
+    (2335, 400, 110, 20),
+    (2600, 430, 110, 20),
+    (2730, 350, 160, 20),
+    (3300, 430, 110, 20),
+    (3450, 430, 110, 20),
 ]
 
-ground = Platform(0, height_ground, level_width, 50)
-platforms = [ground] + [Platform(*d) for d in platform_data]
+ground_data = [(0, 800), (940, 1500), (1660, 2150), (2450, 2950), (3100, 3600), (3750, 4000)]
+ground_parts = [Platform(start, height_ground, end - start, 300) for start, end in ground_data]
+platforms = ground_parts + [Platform(*d) for d in platform_data]
 
 while running:
     for event in pygame.event.get():
@@ -110,7 +103,7 @@ while running:
     
     x = "red"
     for platform in platforms:
-        assets.draw_platform(screen, platform, camera_x, platform is ground)
+        assets.draw_platform(screen, platform, camera_x, platform in ground_parts)
         if overlaps(player, platform) and previous_x_right <= platform.x :
             player.x = platform.x - player.width
         if overlaps(player, platform) and previous_x_left >= platform.x + platform.width :

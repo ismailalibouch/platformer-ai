@@ -45,6 +45,8 @@ backgrounds = {
     "clouds": load_image("assets/backgrounds/clouds_loop.png", 1.263),
 }
 
+clouds = backgrounds["clouds"]
+backgrounds["clouds"] = pygame.transform.smoothscale(clouds, (clouds.get_width(), 720))
 
 GRASS_OFFSET = 8
 OVERLAP = 2
@@ -68,8 +70,9 @@ def draw_platform(screen, platform, camera_x, fill_down=False):
         first_column = max(0, -x // step_x)
         dirt_x = x + first_column * step_x
         while dirt_x < min(x + platform.width, screen_width):
+            piece_width = min(dirt.get_width(), x + platform.width - dirt_x)
             for dirt_y in range(platform.y + 10, screen_height, step_y):
-                screen.blit(dirt, (dirt_x, dirt_y))
+                screen.blit(dirt, (dirt_x, dirt_y), (0, 0, piece_width, dirt.get_height()))
             dirt_x += step_x
 
     screen.blit(left, (x, y + middle.get_height() - left.get_height()))
