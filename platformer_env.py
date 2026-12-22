@@ -10,3 +10,12 @@ class PlatformerEnv(gym.Env):
         self.game = Game()
         self.action_space = spaces.Discrete(5)
         self.observation_space = spaces.Box(low = -1, high = 1, shape = (4,), dtype = np.float32)
+
+    def _get_obs(self):
+        player = self.game.player
+        return np.array([
+            player.x / self.game.level_width,
+            player.y / 1200,
+            player.v_y / 2000,
+            float(player.on_ground),
+        ], dtype=np.float32)
