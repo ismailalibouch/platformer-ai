@@ -9,7 +9,7 @@ class PlatformerEnv(gym.Env):
         super().__init__()
         self.game = Game()
         self.action_space = spaces.Discrete(5)
-        self.observation_space = spaces.Box(low = -1, high = 1, shape = (4,), dtype = np.float32)
+        self.observation_space = spaces.Box(low = -1, high = 1, shape = (5,), dtype = np.float32)
 
     def _get_obs(self):
         player = self.game.player
@@ -18,6 +18,7 @@ class PlatformerEnv(gym.Env):
             player.y / 1200,
             player.v_y / 2000,
             float(player.on_ground),
+            self._hole_distance() / 1000,
         ], dtype=np.float32)
 
     def reset(self, seed=None, options=None):
@@ -44,3 +45,9 @@ class PlatformerEnv(gym.Env):
         infos = {}
         return self._get_obs(), reward, terminated, truncated, infos
 
+    def _hole_distance(self):
+        for ground in self.game.ground_parts:
+            end = ground.x + ground.width
+            if end > self.game.player.x:
+                return end - self.game.player.x
+        return 0
