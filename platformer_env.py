@@ -19,3 +19,8 @@ class PlatformerEnv(gym.Env):
             player.v_y / 2000,
             float(player.on_ground),
         ], dtype=np.float32)
+
+    def reset(self, seed=None, options=None):
+        super().reset(seed=seed)
+        self.game.reset()
+        return self._get_obs(), {}
