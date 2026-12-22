@@ -11,13 +11,11 @@ font = pygame.font.Font(None, 72)
 running = True
 dt = 0
 
-# assets loads images, so it must be imported after the display is created
+# must stay after set_mode: assets loads images
 import assets
 
-# all the game logic lives in Game: no window, no images, no keyboard
 game = Game()
 
-# display-only state: animations and sprite direction
 mirror = False
 flag_timer = 0
 flag_index = 0
@@ -27,14 +25,12 @@ walk_index = 0
 clock = pygame.time.Clock()
 
 while running:
-    # --- events (window and restart key) ---
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.KEYDOWN and event.key == pygame.K_r and game.game_state != "playing":
             game.reset()
 
-    # --- keyboard -> action number (the only thing Game knows about input) ---
     # actions: 0 nothing, 1 left, 2 right, 3 jump, 4 right+jump, 5 left+jump
     keys = pygame.key.get_pressed()
     move = 0
@@ -50,13 +46,11 @@ while running:
     else:
         action = 3 if jump else 0
 
-    # --- logic: one fixed step, then read the new state ---
     game.step(action)
-    # reset() creates a new Player, so we re-read these references every frame
+    # reset() creates a new Player, so read it again every frame
     player = game.player
     flag = game.flag
 
-    # --- display state derived from the keys (sprite direction, walking) ---
     walking = False
     if game.game_state == "playing":
         if keys[pygame.K_q]:
@@ -66,14 +60,12 @@ while running:
             mirror = False
             walking = True
 
-    # --- camera (display only, follows the player) ---
     camera_x = player.x + player.width/2 - screen_width/2
     if camera_x <= 0:
         camera_x = 0
     elif camera_x >= game.level_width - screen_width:
         camera_x = game.level_width - screen_width
 
-    # --- drawing ---
     screen.fill("black")
 
     sky_x = round(-camera_x * 0.3)
