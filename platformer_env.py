@@ -23,4 +23,15 @@ class PlatformerEnv(gym.Env):
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
         self.game.reset()
+        self.steps = 0
         return self._get_obs(), {}
+
+    def step(self, action):
+        self.game.step(action)
+        self.steps += 1
+        reward = 0
+        terminated = self.game.game_state != "playing"
+        truncated = self.steps >= 2400
+        infos = {}
+        return self._get_obs(), reward, terminated, truncated, infos
+
