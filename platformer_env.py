@@ -23,13 +23,22 @@ class PlatformerEnv(gym.Env):
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
         self.game.reset()
+        self.best_x = self.game.player.x
         self.steps = 0
         return self._get_obs(), {}
 
     def step(self, action):
         self.game.step(action)
         self.steps += 1
-        reward = 0
+        if self.game.player.x > self.best_x: 
+            reward = (self.game.player.x - self.best_x) / self.game.level_width
+            self.best_x = self.game.player.x
+        else:
+            reward = 0
+        if self.game.game_state == "won":
+            reward += 10
+        elif self.game.game_state == "lost":
+            reward += -1
         terminated = self.game.game_state != "playing"
         truncated = self.steps >= 2400
         infos = {}
