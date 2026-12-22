@@ -1,0 +1,12 @@
+import gymnasium as gym
+from gymnasium import spaces
+import numpy as np
+from game import Game
+
+
+class PlatformerEnv(gym.Env):
+    def __init__(self):
+        super().__init__()
+        self.game = Game()
+        self.action_space = spaces.Discrete(5)
+        self.observation_space = spaces.Box(low = -1, high = 1, shape = (4,), dtype = np.float32)
