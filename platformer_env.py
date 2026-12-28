@@ -32,7 +32,7 @@ class PlatformerEnv(gym.Env):
         self.game.step(action)
         self.steps += 1
         if self.game.player.x > self.best_x: 
-            reward = (self.game.player.x - self.best_x) / self.game.level_width
+            reward = 10 * (self.game.player.x - self.best_x) / self.game.level_width
             self.best_x = self.game.player.x
         else:
             reward = 0
